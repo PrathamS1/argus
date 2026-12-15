@@ -69,6 +69,26 @@ def _sync_readme_block(readme_path: Path, table_md: str) -> None:
     readme_path.write_text(updated, encoding="utf-8")
 
 
+def paired_labels(predictions: list[dict], system: str) -> dict[str, str]:
+    """Index labels without silently collapsing duplicate examples."""
+    labels = {}
+    for row in predictions:
+        key = row["example_id"]
+        if not isinstance(key, str) or not key.strip() or key in labels:
+            raise ValueError(f"{system}: invalid or duplicate example_id {key!r}")
+        labels[key] = row["gold_answer"]
+    return labels
+
+
+def check_pairing(reference: dict[str, str], labels: dict[str, str], system: str) -> None:
+    """A paired comparison requires identical examples and gold labels in any order."""
+    if reference.keys() != labels.keys():
+        raise ValueError(f"Example ID mismatch for {system}")
+    for key, gold in labels.items():
+        if reference[key] != gold:
+            raise ValueError(f"{system}: inconsistent gold answer for {key}")
+
+
 def verify_results(
     results_dir: Path,
     split_label: str,
@@ -101,6 +121,7 @@ def verify_results(
         "commit",
     )
 
+    reference = None
     for sys_name, summary_metrics in systems.items():
         sys_file = results_dir / f"cnli_{split_label}_{sys_name}.json"
         if not sys_file.exists():
@@ -112,6 +133,11 @@ def verify_results(
             raise AssertionError(
                 f"{sys_file}: prediction count {len(preds)} != n={sys_summary.get('n')}"
             )
+        labels = paired_labels(preds, sys_name)
+        if reference is None:
+            reference = labels
+        else:
+            check_pairing(reference, labels, sys_name)
         y_true = [p["gold_answer"] for p in preds]
         y_pred = [p["pred_answer"] for p in preds]
         flags = [t == y for t, y in zip(y_true, y_pred, strict=True)]

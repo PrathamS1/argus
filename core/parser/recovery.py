@@ -12,9 +12,9 @@ from .agreement_parser import _normalize_text, parse_agreement
 from .models import ParsedAgreement
 
 _SECTION_SIGN_RE = re.compile(r"§+\s*(?=\d)")
-_PAREN_HEADING_RE = re.compile(r"(?m)^([ \t]*)(\d{1,3})\)[ \t]+(?=[A-Z\"])")
+_PAREN_HEADING_RE = re.compile(r"(?m)^([ \t]*)(\d{1,4})\)[ \t]+(?=[A-Z\"])")
 _INLINE_HEADING_RE = re.compile(
-    r"(?<=[.;:])\s+(?=(?:(?:Section|Clause|Article|SECTION|ARTICLE)\s+)?\d{1,2}(?:\.\d{1,2})?\.\s+"
+    r"(?<=[.;:])\s+(?=(?:(?:Section|Clause|Article|SECTION|ARTICLE)\s+)?\d{1,4}(?:\.\d{1,2})?\.\s+"
     r"[A-Z][A-Za-z,'/&\- ]{2,60}\.\s)"
 )
 
@@ -44,11 +44,11 @@ def recover_layout(raw_text: str) -> str:
 
 def parse_uploaded_agreement(raw_text: str, agreement_id: str) -> tuple[ParsedAgreement, bool]:
     """Parse an upload, retrying with layout recovery when that finds more structure."""
-    parsed = parse_agreement(raw_text, agreement_id=agreement_id)
+    parsed = parse_agreement(raw_text, agreement_id=agreement_id, extended_numbering=True)
     recovered_text = recover_layout(raw_text)
     if recovered_text == _normalize_text(raw_text):
         return parsed, False
-    recovered = parse_agreement(recovered_text, agreement_id=agreement_id)
+    recovered = parse_agreement(recovered_text, agreement_id=agreement_id, extended_numbering=True)
 
     def links(p: ParsedAgreement) -> int:
         return len(p.sections) + len(p.cross_references) + len(p.defined_terms)

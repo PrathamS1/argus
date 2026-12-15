@@ -113,10 +113,14 @@ _NUMBERED_HEADER_RE = re.compile(
 )
 
 # Single-level NDA headers like "1. Definitions.", "Section 2. Obligations.", "Clause 3. Term."
-_SINGLE_LEVEL_HEADER_RE = re.compile(
+_SINGLE_LEVEL_HEADER = (
     r"(?:^|\n)\s*(?:(?:Section|SECTION|Clause|CLAUSE|Article|ARTICLE|Paragraph|PARAGRAPH)\s+)?"
-    r"(?P<num>\d{1,2})\.\s+(?P<rest>[A-Z][^\n]{2,120})"
+    r"(?P<num>\d{1,%d})\.\s+(?P<rest>[A-Z][^\n]{2,120})"
 )
+
+# Keep the benchmark's frozen heading grammar independent of upload recovery.
+_SINGLE_LEVEL_HEADER_RE = re.compile(_SINGLE_LEVEL_HEADER % 2)
+_UPLOAD_HEADER_RE = re.compile(_SINGLE_LEVEL_HEADER % 4)
 
 # Explicit definitions: "Term" means / shall mean / has the meaning / is defined in / refers to.
 _EXPLICIT_DEF_RE = re.compile(
@@ -297,7 +301,9 @@ def _is_valid_section_header(text: str, num: str, rest: str, match_start: int) -
     return first_char.isupper() or first_char in ('"', "(")
 
 
-def _segment_sections(text: str, agreement_id: str) -> list[Section]:
+def _segment_sections(
+    text: str, agreement_id: str, *, extended_numbering: bool = False
+) -> list[Section]:
     """Segment normalized agreement body into Preamble + ordered Sections."""
     # Track article headers by position so each section knows its enclosing article.
     article_positions: list[tuple[int, str]] = []
@@ -334,9 +340,15 @@ def _segment_sections(text: str, agreement_id: str) -> list[Section]:
 
     # Fallback for single-level NDA numbering ("1. Definitions", "Section 2. Confidentiality")
     if len(raw_headers) < 5:
-        for m in _SINGLE_LEVEL_HEADER_RE.finditer(text):
+        pattern = _UPLOAD_HEADER_RE if extended_numbering else _SINGLE_LEVEL_HEADER_RE
+        for m in pattern.finditer(text):
             num = m.group("num")
             rest = m.group("rest")
+            # A wrapped line can start with a year or ZIP code ("...December 31,\n2026. The...").
+            # Past 99, only accept a number that continues the numbering.
+            previous = raw_headers[-1][1] if raw_headers else ""
+            if len(num) > 2 and previous != str(int(num) - 1):
+                continue
             abs_start = m.start() + (len(m.group(0)) - len(m.group(0).lstrip()))
             if (
                 _is_valid_section_header(text, num, rest, abs_start)
@@ -671,12 +683,16 @@ def _link_usages_and_cross_refs(
     return all_cross_refs
 
 
-def parse_agreement(raw_text: str, agreement_id: str) -> ParsedAgreement:
+def parse_agreement(
+    raw_text: str, agreement_id: str, *, extended_numbering: bool = False
+) -> ParsedAgreement:
     """Parse a merger agreement into sections, clauses, defined terms, and cross-references."""
     normalized = _normalize_text(raw_text)
     title = _extract_title(normalized, fallback=agreement_id)
     body_text = _strip_toc(normalized)
-    sections = _segment_sections(body_text, agreement_id=agreement_id)
+    sections = _segment_sections(
+        body_text, agreement_id=agreement_id, extended_numbering=extended_numbering
+    )
 
     clauses: list[Clause] = []
     for section in sections:

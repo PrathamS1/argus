@@ -144,3 +144,35 @@ Confidential Information does not include information already in the public doma
     assert "nda_0::term:confidential_information" in used
 
 
+def test_upload_long_numbering_preserves_references_and_frozen_parser():
+    from core.parser import parse_uploaded_agreement
+
+    text = "NDA\n" + "\n".join(
+        f"{i}. Obligations.\nApply Section 100." for i in range(1, 1001)
+    )
+    uploaded, _ = parse_uploaded_agreement(text, "long")
+    assert [s.section_num for s in uploaded.sections] == [str(i) for i in range(1001)]
+    assert len(uploaded.cross_references) == 999
+    assert all(ref.target_section_num == "100" for ref in uploaded.cross_references)
+    assert parse_agreement(text, "frozen").sections[-1].section_num == "99"
+
+
+def test_upload_recovers_large_parenthesized_headings():
+    from core.parser import parse_uploaded_agreement
+
+    text = "NDA\n99) Duties.\nFollow the terms of § 100.\n100) Exceptions.\nPublic data."
+    uploaded, recovered = parse_uploaded_agreement(text, "long")
+    assert recovered
+    assert [ref.target_section_num for ref in uploaded.cross_references] == ["100"]
+
+
+def test_upload_does_not_read_wrapped_years_as_sections():
+    from core.parser import parse_uploaded_agreement
+
+    text = (
+        "NDA\n1. Term.\nThis Agreement continues until December 31,\n"
+        "2026. The parties may renew it.\n2. Return.\nReturn all data under Section 1."
+    )
+    uploaded, _ = parse_uploaded_agreement(text, "years")
+    assert [s.section_num for s in uploaded.sections] == ["0", "1", "2"]
+    assert "2026. The parties may renew it." in uploaded.sections[1].text

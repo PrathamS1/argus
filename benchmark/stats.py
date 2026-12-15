@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .verify import render_results_table
+from .verify import check_pairing, paired_labels, render_results_table
 
 SYSTEM_ORDER = ["vector", "hybrid", "graph_off", "same_budget", "ours"]
 SUMMARY_FIELDS = (
@@ -110,7 +110,13 @@ def build_summary_report(
 
     systems_summary: dict[str, dict[str, object]] = {}
     preds_by_sys: dict[str, dict[str, bool]] = {}
+    reference = None
     for sys_name, payload in loaded.items():
+        labels = paired_labels(payload["predictions"], sys_name)
+        if reference is None:
+            reference = labels
+        else:
+            check_pairing(reference, labels, sys_name)
         summary = payload.get("summary", {})
         systems_summary[sys_name] = {
             field: summary.get(field) for field in SUMMARY_FIELDS if field in summary
@@ -127,21 +133,15 @@ def build_summary_report(
         for sys_name, base_map in preds_by_sys.items():
             if sys_name == "ours":
                 continue
-            common_ids = [eid for eid in ours_ids if eid in base_map]
-            if len(common_ids) != len(ours_ids) or len(common_ids) != len(base_map):
-                raise ValueError(
-                    f"Example ID mismatch between 'ours' ({len(ours_ids)}) and "
-                    f"'{sys_name}' ({len(base_map)}); matched {len(common_ids)}"
-                )
-            y_ours = [ours_map[eid] for eid in common_ids]
-            y_base = [base_map[eid] for eid in common_ids]
+            y_ours = [ours_map[eid] for eid in ours_ids]
+            y_base = [base_map[eid] for eid in ours_ids]
             delta, ci_low, ci_high = paired_bootstrap_ci(
                 y_ours, y_base, n_resamples=n_resamples, seed=seed
             )
             ours_only, base_only = mcnemar_discordant_counts(y_ours, y_base)
             mcnemar_p = exact_mcnemar_pvalue(y_ours, y_base)
             comparisons[sys_name] = {
-                "n_paired": len(common_ids),
+                "n_paired": len(ours_ids),
                 "delta_pp": round(delta * 100.0, 2),
                 "ci95_low_pp": round(ci_low * 100.0, 2),
                 "ci95_high_pp": round(ci_high * 100.0, 2),
