@@ -1079,7 +1079,7 @@ export function PlaygroundClient() {
             <div className="mt-6 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <p className="type-small max-w-[54ch] text-[var(--ink-muted)]">
-                  Checks all 17 standard NDA points using linked clauses. Saved results load at $0.
+                  Checks the 17 standard NDA points from the ContractNLI benchmark. Points that were in the benchmark have saved answers and load free. The rest need a live AI answer.
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <button
@@ -1122,7 +1122,7 @@ export function PlaygroundClient() {
                 <>
                   <div className="flex flex-wrap gap-x-6 gap-y-2 border-y border-[var(--rule)] py-3 font-mono-code text-[0.8rem] text-[var(--ink-muted)]">
                     <span>Hypotheses: {report.hypotheses_count}</span>
-                    <span>Cache hits: {report.cached_hits}</span>
+                    <span>Saved answers: {report.cached_hits} of {report.hypotheses_count}</span>
                     <span>Live cost: ${report.live_cost_usd.toFixed(6)}</span>
                     <span>HydraDB graph: {report.graph_active ? "active" : "fallback"}</span>
                   </div>
@@ -1155,7 +1155,7 @@ export function PlaygroundClient() {
                                 </td>
                                 <td className="px-4 py-3 font-mono-code text-[0.8rem] text-[var(--cobalt)]">
                                   <div className="flex flex-wrap items-center gap-2">
-                                    <span>{row.answer}</span>
+                                    <span>{row.answer === "Uncached" ? "Not scored yet" : row.answer}</span>
                                     {row.answer === "Uncached" && (
                                       <button
                                         type="button"
