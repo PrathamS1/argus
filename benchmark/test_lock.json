@@ -1,0 +1,38 @@
+{
+  "locked": true,
+  "split": "test50",
+  "systems": {
+    "ours": {
+      "timestamp": "2026-12-14T11:10:32Z",
+      "commit": "95b6866",
+      "model_id": "openai/gpt-oss-120b",
+      "split": "test50",
+      "n": 50,
+      "rerun_reason": null
+    },
+    "hybrid": {
+      "timestamp": "2026-12-14T14:02:21Z",
+      "commit": "4146a38",
+      "model_id": "openai/gpt-oss-120b",
+      "split": "test50",
+      "n": 50,
+      "rerun_reason": null
+    },
+    "same_budget": {
+      "timestamp": "2026-12-14T19:54:34Z",
+      "commit": "4146a38",
+      "model_id": "openai/gpt-oss-120b",
+      "split": "test50",
+      "n": 50,
+      "rerun_reason": null
+    },
+    "vector": {
+      "timestamp": "2026-12-15T07:36:41Z",
+      "commit": "4146a38",
+      "model_id": "openai/gpt-oss-120b",
+      "split": "test50",
+      "n": 50,
+      "rerun_reason": null
+    }
+  }
+}

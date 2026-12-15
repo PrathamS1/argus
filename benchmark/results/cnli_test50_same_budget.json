@@ -1,0 +1,837 @@
+{
+  "summary": {
+    "timestamp": "2026-12-14T19:54:34Z",
+    "commit": "4146a38",
+    "benchmark": "ContractNLI",
+    "split": "test50",
+    "system": "same_budget",
+    "retrieval_only": false,
+    "n": 50,
+    "config": {
+      "top_k": 2,
+      "alpha": 0.5,
+      "hops": 1,
+      "passages_per_hop": 2,
+      "token_budget": 4000
+    },
+    "evidence_recall_mean": 0.8354,
+    "mean_passages": 3.98,
+    "mean_context_tokens": 627.8,
+    "retrieval_ms_p50": 0.55,
+    "retrieval_ms_p95": 0.73,
+    "graph_ms_p50": 0.0,
+    "graph_ms_p95": 0.0,
+    "model_id": "openai/gpt-oss-120b",
+    "accuracy": 0.76,
+    "macro_f1": 0.7395,
+    "not_mentioned_f1": 0.7826,
+    "unparsed_count": 0,
+    "cost_per_q_usd": 0.000124,
+    "total_cost_usd": 0.0062,
+    "mean_prompt_tokens": 831.9,
+    "mean_completion_tokens": 135.8,
+    "llm_ms_p50": 0.0,
+    "llm_ms_p95": 528266.03
+  },
+  "predictions": [
+    {
+      "example_id": "cnli_52__nda-10",
+      "doc_id": "52",
+      "hypothesis_id": "nda-10",
+      "gold_answer": "NotMentioned",
+      "pred_answer": "NotMentioned",
+      "correct": true,
+      "passage_ids": [
+        "cnli_52::sec:4::c0",
+        "cnli_52::sec:8::c0",
+        "cnli_52::sec:4::c1",
+        "cnli_52::sec:3::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": null
+    },
+    {
+      "example_id": "cnli_11__nda-15",
+      "doc_id": "11",
+      "hypothesis_id": "nda-15",
+      "gold_answer": "Entailment",
+      "pred_answer": "Contradiction",
+      "correct": false,
+      "passage_ids": [
+        "cnli_11::sec:2::c0",
+        "cnli_11::sec:5::c0",
+        "cnli_11::sec:3::c0",
+        "cnli_11::sec:1::c1"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 1.0
+    },
+    {
+      "example_id": "cnli_157__nda-20",
+      "doc_id": "157",
+      "hypothesis_id": "nda-20",
+      "gold_answer": "Contradiction",
+      "pred_answer": "Contradiction",
+      "correct": true,
+      "passage_ids": [
+        "cnli_157::sec:6::c0",
+        "cnli_157::sec:1::c0",
+        "cnli_157::sec:7::c0",
+        "cnli_157::sec:5::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 1.0
+    },
+    {
+      "example_id": "cnli_48__nda-8",
+      "doc_id": "48",
+      "hypothesis_id": "nda-8",
+      "gold_answer": "NotMentioned",
+      "pred_answer": "NotMentioned",
+      "correct": true,
+      "passage_ids": [
+        "cnli_48::sec:3::c0",
+        "cnli_48::sec:9::c0",
+        "cnli_48::sec:4::c0",
+        "cnli_48::sec:2::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": null
+    },
+    {
+      "example_id": "cnli_321__nda-2",
+      "doc_id": "321",
+      "hypothesis_id": "nda-2",
+      "gold_answer": "Contradiction",
+      "pred_answer": "Contradiction",
+      "correct": true,
+      "passage_ids": [
+        "cnli_321::sec:1::c0",
+        "cnli_321::sec:2::c0",
+        "cnli_321::sec:0::c1",
+        "cnli_321::sec:3::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 1.0
+    },
+    {
+      "example_id": "cnli_99__nda-11",
+      "doc_id": "99",
+      "hypothesis_id": "nda-11",
+      "gold_answer": "NotMentioned",
+      "pred_answer": "NotMentioned",
+      "correct": true,
+      "passage_ids": [
+        "cnli_99::sec:3::c0",
+        "cnli_99::sec:5::c0",
+        "cnli_99::sec:4::c0",
+        "cnli_99::sec:2::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": null
+    },
+    {
+      "example_id": "cnli_565__nda-12",
+      "doc_id": "565",
+      "hypothesis_id": "nda-12",
+      "gold_answer": "Entailment",
+      "pred_answer": "Entailment",
+      "correct": true,
+      "passage_ids": [
+        "cnli_565::sec:8::c0",
+        "cnli_565::sec:2::c3",
+        "cnli_565::sec:8::c1",
+        "cnli_565::sec:7::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 0.8667
+    },
+    {
+      "example_id": "cnli_31__nda-18",
+      "doc_id": "31",
+      "hypothesis_id": "nda-18",
+      "gold_answer": "NotMentioned",
+      "pred_answer": "NotMentioned",
+      "correct": true,
+      "passage_ids": [
+        "cnli_31::sec:4::c0",
+        "cnli_31::sec:7::c0",
+        "cnli_31::sec:5::c0",
+        "cnli_31::sec:3::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": null
+    },
+    {
+      "example_id": "cnli_228__nda-7",
+      "doc_id": "228",
+      "hypothesis_id": "nda-7",
+      "gold_answer": "Contradiction",
+      "pred_answer": "Contradiction",
+      "correct": true,
+      "passage_ids": [
+        "cnli_228::sec:0::c3",
+        "cnli_228::sec:0::c2",
+        "cnli_228::sec:0::c4",
+        "cnli_228::sec:0::c1"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 1.0
+    },
+    {
+      "example_id": "cnli_296__nda-1",
+      "doc_id": "296",
+      "hypothesis_id": "nda-1",
+      "gold_answer": "Contradiction",
+      "pred_answer": "NotMentioned",
+      "correct": false,
+      "passage_ids": [
+        "cnli_296::sec:0::c3",
+        "cnli_296::sec:0::c1",
+        "cnli_296::sec:0::c4",
+        "cnli_296::sec:0::c2"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 0.3939
+    },
+    {
+      "example_id": "cnli_25__nda-3",
+      "doc_id": "25",
+      "hypothesis_id": "nda-3",
+      "gold_answer": "NotMentioned",
+      "pred_answer": "NotMentioned",
+      "correct": true,
+      "passage_ids": [
+        "cnli_25::sec:1::c2",
+        "cnli_25::sec:2::c0",
+        "cnli_25::sec:1::c1",
+        "cnli_25::sec:3::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": null
+    },
+    {
+      "example_id": "cnli_22__nda-10",
+      "doc_id": "22",
+      "hypothesis_id": "nda-10",
+      "gold_answer": "NotMentioned",
+      "pred_answer": "NotMentioned",
+      "correct": true,
+      "passage_ids": [
+        "cnli_22::sec:0::c1",
+        "cnli_22::sec:0::c5",
+        "cnli_22::sec:0::c2",
+        "cnli_22::sec:0::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": null
+    },
+    {
+      "example_id": "cnli_539__nda-20",
+      "doc_id": "539",
+      "hypothesis_id": "nda-20",
+      "gold_answer": "Entailment",
+      "pred_answer": "Entailment",
+      "correct": true,
+      "passage_ids": [
+        "cnli_539::sec:7::c0",
+        "cnli_539::sec:7::c1",
+        "cnli_539::sec:6::c3",
+        "cnli_539::sec:7::c2"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 1.0
+    },
+    {
+      "example_id": "cnli_596__nda-5",
+      "doc_id": "596",
+      "hypothesis_id": "nda-5",
+      "gold_answer": "NotMentioned",
+      "pred_answer": "NotMentioned",
+      "correct": true,
+      "passage_ids": [
+        "cnli_596::sec:3::c2",
+        "cnli_596::sec:2::c0",
+        "cnli_596::sec:3::c3",
+        "cnli_596::sec:3::c1"
+      ],
+      "graph_paths": [],
+      "evidence_recall": null
+    },
+    {
+      "example_id": "cnli_401__nda-16",
+      "doc_id": "401",
+      "hypothesis_id": "nda-16",
+      "gold_answer": "NotMentioned",
+      "pred_answer": "Entailment",
+      "correct": false,
+      "passage_ids": [
+        "cnli_401::sec:3::c0",
+        "cnli_401::sec:6::c0",
+        "cnli_401::sec:4::c0",
+        "cnli_401::sec:2::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": null
+    },
+    {
+      "example_id": "cnli_471__nda-18",
+      "doc_id": "471",
+      "hypothesis_id": "nda-18",
+      "gold_answer": "NotMentioned",
+      "pred_answer": "NotMentioned",
+      "correct": true,
+      "passage_ids": [
+        "cnli_471::sec:4::c0",
+        "cnli_471::sec:2::c0",
+        "cnli_471::sec:5::c0",
+        "cnli_471::sec:3::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": null
+    },
+    {
+      "example_id": "cnli_293__nda-2",
+      "doc_id": "293",
+      "hypothesis_id": "nda-2",
+      "gold_answer": "NotMentioned",
+      "pred_answer": "NotMentioned",
+      "correct": true,
+      "passage_ids": [
+        "cnli_293::sec:0::c0",
+        "cnli_293::sec:3::c0",
+        "cnli_293::sec:1::c0",
+        "cnli_293::sec:2::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": null
+    },
+    {
+      "example_id": "cnli_65__nda-12",
+      "doc_id": "65",
+      "hypothesis_id": "nda-12",
+      "gold_answer": "NotMentioned",
+      "pred_answer": "NotMentioned",
+      "correct": true,
+      "passage_ids": [
+        "cnli_65::sec:3.3::c0",
+        "cnli_65::sec:9.1::c0",
+        "cnli_65::sec:3.4::c0",
+        "cnli_65::sec:3.2::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": null
+    },
+    {
+      "example_id": "cnli_83__nda-4",
+      "doc_id": "83",
+      "hypothesis_id": "nda-4",
+      "gold_answer": "Entailment",
+      "pred_answer": "Entailment",
+      "correct": true,
+      "passage_ids": [
+        "cnli_83::sec:3::c0",
+        "cnli_83::sec:9::c0",
+        "cnli_83::sec:4::c0",
+        "cnli_83::sec:2::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 1.0
+    },
+    {
+      "example_id": "cnli_310__nda-13",
+      "doc_id": "310",
+      "hypothesis_id": "nda-13",
+      "gold_answer": "Entailment",
+      "pred_answer": "Entailment",
+      "correct": true,
+      "passage_ids": [
+        "cnli_310::sec:2::c0",
+        "cnli_310::sec:3::c0",
+        "cnli_310::sec:1::c0",
+        "cnli_310::sec:4::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 1.0
+    },
+    {
+      "example_id": "cnli_181__nda-19",
+      "doc_id": "181",
+      "hypothesis_id": "nda-19",
+      "gold_answer": "Entailment",
+      "pred_answer": "NotMentioned",
+      "correct": false,
+      "passage_ids": [
+        "cnli_181::sec:8.2::c0",
+        "cnli_181::sec:9.7::c0",
+        "cnli_181::sec:9.1::c0",
+        "cnli_181::sec:8.1::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 0.3636
+    },
+    {
+      "example_id": "cnli_408__nda-11",
+      "doc_id": "408",
+      "hypothesis_id": "nda-11",
+      "gold_answer": "NotMentioned",
+      "pred_answer": "NotMentioned",
+      "correct": true,
+      "passage_ids": [
+        "cnli_408::sec:2::c0",
+        "cnli_408::sec:7::c0",
+        "cnli_408::sec:3::c0",
+        "cnli_408::sec:1::c1"
+      ],
+      "graph_paths": [],
+      "evidence_recall": null
+    },
+    {
+      "example_id": "cnli_24__nda-20",
+      "doc_id": "24",
+      "hypothesis_id": "nda-20",
+      "gold_answer": "NotMentioned",
+      "pred_answer": "Contradiction",
+      "correct": false,
+      "passage_ids": [
+        "cnli_24::sec:8.1::c0",
+        "cnli_24::sec:7.1::c0",
+        "cnli_24::sec:9.1::c0",
+        "cnli_24::sec:6.1::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": null
+    },
+    {
+      "example_id": "cnli_307__nda-5",
+      "doc_id": "307",
+      "hypothesis_id": "nda-5",
+      "gold_answer": "Entailment",
+      "pred_answer": "Entailment",
+      "correct": true,
+      "passage_ids": [
+        "cnli_307::sec:0::c1",
+        "cnli_307::sec:4.3::c0",
+        "cnli_307::sec:0::c2",
+        "cnli_307::sec:0::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 1.0
+    },
+    {
+      "example_id": "cnli_25__nda-1",
+      "doc_id": "25",
+      "hypothesis_id": "nda-1",
+      "gold_answer": "NotMentioned",
+      "pred_answer": "NotMentioned",
+      "correct": true,
+      "passage_ids": [
+        "cnli_25::sec:4::c0",
+        "cnli_25::sec:1::c2",
+        "cnli_25::sec:6::c0",
+        "cnli_25::sec:3::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": null
+    },
+    {
+      "example_id": "cnli_59__nda-17",
+      "doc_id": "59",
+      "hypothesis_id": "nda-17",
+      "gold_answer": "NotMentioned",
+      "pred_answer": "NotMentioned",
+      "correct": true,
+      "passage_ids": [
+        "cnli_59::sec:1.6::c0",
+        "cnli_59::sec:2.2::c0",
+        "cnli_59::sec:2.1::c0",
+        "cnli_59::sec:1.5::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": null
+    },
+    {
+      "example_id": "cnli_51__nda-7",
+      "doc_id": "51",
+      "hypothesis_id": "nda-7",
+      "gold_answer": "Entailment",
+      "pred_answer": "Entailment",
+      "correct": true,
+      "passage_ids": [
+        "cnli_51::sec:1::c0",
+        "cnli_51::sec:2::c0",
+        "cnli_51::sec:1::c1",
+        "cnli_51::sec:0::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 1.0
+    },
+    {
+      "example_id": "cnli_60__nda-16",
+      "doc_id": "60",
+      "hypothesis_id": "nda-16",
+      "gold_answer": "NotMentioned",
+      "pred_answer": "NotMentioned",
+      "correct": true,
+      "passage_ids": [
+        "cnli_60::sec:6::c0",
+        "cnli_60::sec:5::c0",
+        "cnli_60::sec:7::c0",
+        "cnli_60::sec:4::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": null
+    },
+    {
+      "example_id": "cnli_85__nda-11",
+      "doc_id": "85",
+      "hypothesis_id": "nda-11",
+      "gold_answer": "NotMentioned",
+      "pred_answer": "NotMentioned",
+      "correct": true,
+      "passage_ids": [
+        "cnli_85::sec:6::c0",
+        "cnli_85::sec:0::c0",
+        "cnli_85::sec:7::c0",
+        "cnli_85::sec:5::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": null
+    },
+    {
+      "example_id": "cnli_36__nda-3",
+      "doc_id": "36",
+      "hypothesis_id": "nda-3",
+      "gold_answer": "Entailment",
+      "pred_answer": "NotMentioned",
+      "correct": false,
+      "passage_ids": [
+        "cnli_36::sec:4.3::c0",
+        "cnli_36::sec:0::c4",
+        "cnli_36::sec:5.1::c0",
+        "cnli_36::sec:4.2::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 0.5625
+    },
+    {
+      "example_id": "cnli_36__nda-10",
+      "doc_id": "36",
+      "hypothesis_id": "nda-10",
+      "gold_answer": "Entailment",
+      "pred_answer": "Entailment",
+      "correct": true,
+      "passage_ids": [
+        "cnli_36::sec:4.1::c0",
+        "cnli_36::sec:0::c1",
+        "cnli_36::sec:4.2::c0",
+        "cnli_36::sec:0::c5"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 1.0
+    },
+    {
+      "example_id": "cnli_23__nda-13",
+      "doc_id": "23",
+      "hypothesis_id": "nda-13",
+      "gold_answer": "Entailment",
+      "pred_answer": "Entailment",
+      "correct": true,
+      "passage_ids": [
+        "cnli_23::sec:5.1::c0",
+        "cnli_23::sec:5.2::c1",
+        "cnli_23::sec:5.2::c0",
+        "cnli_23::sec:4.1::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 1.0
+    },
+    {
+      "example_id": "cnli_227__nda-12",
+      "doc_id": "227",
+      "hypothesis_id": "nda-12",
+      "gold_answer": "Entailment",
+      "pred_answer": "NotMentioned",
+      "correct": false,
+      "passage_ids": [
+        "cnli_227::sec:3.2::c0",
+        "cnli_227::sec:2.1::c0",
+        "cnli_227::sec:4.1::c0",
+        "cnli_227::sec:3.1::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 0.5968
+    },
+    {
+      "example_id": "cnli_43__nda-19",
+      "doc_id": "43",
+      "hypothesis_id": "nda-19",
+      "gold_answer": "NotMentioned",
+      "pred_answer": "NotMentioned",
+      "correct": true,
+      "passage_ids": [
+        "cnli_43::sec:3.1::c5",
+        "cnli_43::sec:3.1::c2",
+        "cnli_43::sec:3.1::c6",
+        "cnli_43::sec:3.1::c4"
+      ],
+      "graph_paths": [],
+      "evidence_recall": null
+    },
+    {
+      "example_id": "cnli_38__nda-8",
+      "doc_id": "38",
+      "hypothesis_id": "nda-8",
+      "gold_answer": "Entailment",
+      "pred_answer": "NotMentioned",
+      "correct": false,
+      "passage_ids": [
+        "cnli_38::sec:6::c0",
+        "cnli_38::sec:18::c0",
+        "cnli_38::sec:7::c0",
+        "cnli_38::sec:5::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 0.5385
+    },
+    {
+      "example_id": "cnli_555__nda-17",
+      "doc_id": "555",
+      "hypothesis_id": "nda-17",
+      "gold_answer": "Contradiction",
+      "pred_answer": "Contradiction",
+      "correct": true,
+      "passage_ids": [
+        "cnli_555::sec:1::c0",
+        "cnli_555::sec:2::c0",
+        "cnli_555::sec:1::c1",
+        "cnli_555::sec:0::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 1.0
+    },
+    {
+      "example_id": "cnli_2__nda-2",
+      "doc_id": "2",
+      "hypothesis_id": "nda-2",
+      "gold_answer": "Contradiction",
+      "pred_answer": "Contradiction",
+      "correct": true,
+      "passage_ids": [
+        "cnli_2::sec:2::c0",
+        "cnli_2::sec:1::c0",
+        "cnli_2::sec:2::c1",
+        "cnli_2::sec:0::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 1.0
+    },
+    {
+      "example_id": "cnli_2__nda-16",
+      "doc_id": "2",
+      "hypothesis_id": "nda-16",
+      "gold_answer": "Entailment",
+      "pred_answer": "Entailment",
+      "correct": true,
+      "passage_ids": [
+        "cnli_2::sec:6::c0",
+        "cnli_2::sec:3::c0",
+        "cnli_2::sec:7::c0",
+        "cnli_2::sec:5.6::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 1.0
+    },
+    {
+      "example_id": "cnli_77__nda-8",
+      "doc_id": "77",
+      "hypothesis_id": "nda-8",
+      "gold_answer": "Entailment",
+      "pred_answer": "NotMentioned",
+      "correct": false,
+      "passage_ids": [
+        "cnli_77::sec:9::c0",
+        "cnli_77::sec:2::c0",
+        "cnli_77::sec:10::c0",
+        "cnli_77::sec:8::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 0.1923
+    },
+    {
+      "example_id": "cnli_50__nda-19",
+      "doc_id": "50",
+      "hypothesis_id": "nda-19",
+      "gold_answer": "Entailment",
+      "pred_answer": "Entailment",
+      "correct": true,
+      "passage_ids": [
+        "cnli_50::sec:0::c3",
+        "cnli_50::sec:0::c1",
+        "cnli_50::sec:0::c4",
+        "cnli_50::sec:0::c2"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 1.0
+    },
+    {
+      "example_id": "cnli_606__nda-5",
+      "doc_id": "606",
+      "hypothesis_id": "nda-5",
+      "gold_answer": "Entailment",
+      "pred_answer": "Entailment",
+      "correct": true,
+      "passage_ids": [
+        "cnli_606::sec:1::c0",
+        "cnli_606::sec:3::c2",
+        "cnli_606::sec:2::c0",
+        "cnli_606::sec:0::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 0.6562
+    },
+    {
+      "example_id": "cnli_218__nda-15",
+      "doc_id": "218",
+      "hypothesis_id": "nda-15",
+      "gold_answer": "Entailment",
+      "pred_answer": "Entailment",
+      "correct": true,
+      "passage_ids": [
+        "cnli_218::sec:11::c0",
+        "cnli_218::sec:8::c0",
+        "cnli_218::sec:12::c0",
+        "cnli_218::sec:10::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 0.58
+    },
+    {
+      "example_id": "cnli_127__nda-7",
+      "doc_id": "127",
+      "hypothesis_id": "nda-7",
+      "gold_answer": "Entailment",
+      "pred_answer": "Entailment",
+      "correct": true,
+      "passage_ids": [
+        "cnli_127::sec:4::c0",
+        "cnli_127::sec:3::c0",
+        "cnli_127::sec:4::c1",
+        "cnli_127::sec:3::c1"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 1.0
+    },
+    {
+      "example_id": "cnli_40__nda-15",
+      "doc_id": "40",
+      "hypothesis_id": "nda-15",
+      "gold_answer": "NotMentioned",
+      "pred_answer": "Contradiction",
+      "correct": false,
+      "passage_ids": [
+        "cnli_40::sec:0::c1",
+        "cnli_40::sec:0::c2",
+        "cnli_40::sec:0::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": null
+    },
+    {
+      "example_id": "cnli_540__nda-17",
+      "doc_id": "540",
+      "hypothesis_id": "nda-17",
+      "gold_answer": "NotMentioned",
+      "pred_answer": "NotMentioned",
+      "correct": true,
+      "passage_ids": [
+        "cnli_540::sec:0::c0",
+        "cnli_540::sec:1::c0",
+        "cnli_540::sec:2::c0",
+        "cnli_540::sec:3::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": null
+    },
+    {
+      "example_id": "cnli_476__nda-4",
+      "doc_id": "476",
+      "hypothesis_id": "nda-4",
+      "gold_answer": "Entailment",
+      "pred_answer": "Entailment",
+      "correct": true,
+      "passage_ids": [
+        "cnli_476::sec:2::c0",
+        "cnli_476::sec:0::c1",
+        "cnli_476::sec:3::c0",
+        "cnli_476::sec:0::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 1.0
+    },
+    {
+      "example_id": "cnli_523__nda-3",
+      "doc_id": "523",
+      "hypothesis_id": "nda-3",
+      "gold_answer": "Entailment",
+      "pred_answer": "Entailment",
+      "correct": true,
+      "passage_ids": [
+        "cnli_523::sec:0::c3",
+        "cnli_523::sec:0::c1",
+        "cnli_523::sec:0::c4",
+        "cnli_523::sec:0::c2"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 0.6429
+    },
+    {
+      "example_id": "cnli_565__nda-18",
+      "doc_id": "565",
+      "hypothesis_id": "nda-18",
+      "gold_answer": "Entailment",
+      "pred_answer": "NotMentioned",
+      "correct": false,
+      "passage_ids": [
+        "cnli_565::sec:5::c0",
+        "cnli_565::sec:3::c3",
+        "cnli_565::sec:5::c1",
+        "cnli_565::sec:4::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 0.8333
+    },
+    {
+      "example_id": "cnli_555__nda-1",
+      "doc_id": "555",
+      "hypothesis_id": "nda-1",
+      "gold_answer": "Entailment",
+      "pred_answer": "Contradiction",
+      "correct": false,
+      "passage_ids": [
+        "cnli_555::sec:1::c0",
+        "cnli_555::sec:3::c0",
+        "cnli_555::sec:1::c1",
+        "cnli_555::sec:0::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": 1.0
+    },
+    {
+      "example_id": "cnli_59__nda-13",
+      "doc_id": "59",
+      "hypothesis_id": "nda-13",
+      "gold_answer": "NotMentioned",
+      "pred_answer": "NotMentioned",
+      "correct": true,
+      "passage_ids": [
+        "cnli_59::sec:1.6::c0",
+        "cnli_59::sec:2.2::c0",
+        "cnli_59::sec:2.1::c0",
+        "cnli_59::sec:1.5::c0"
+      ],
+      "graph_paths": [],
+      "evidence_recall": null
+    }
+  ]
+}

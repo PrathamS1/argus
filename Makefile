@@ -1,6 +1,6 @@
 .PHONY: demo stop-demo test lint eval verify
 
-SPLIT ?= dev50
+SPLIT ?= test50
 LIVE ?= 0
 LIMIT ?= 0
 RERUN_REASON ?=

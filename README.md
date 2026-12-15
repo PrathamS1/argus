@@ -18,7 +18,7 @@ All writes go through SelfGraph's `insert.facts` with a strict contract schema (
 
 On single NDAs, following links **does not measurably improve accuracy over a strong hybrid search**. We report that plainly:
 
-- **Held-out test, 50 questions:** Argus 76%, hybrid 76%. Each was right on 2 questions the other missed. The vector and same-length baselines are still running on this set; their results and all test files will be committed when they finish.
+- **Held-out test, 50 questions:** Argus 76%, hybrid 76%, same-length control 76%, vector search 58%. Argus and hybrid were each right on 2 questions the other missed (p = 1.0). Argus beat vector search by 18 points (95% CI +6 to +32, p = 0.02).
 - **Development, 50 questions:** Argus 88%, hybrid 86% (a one-question difference, p = 1.0), vector search 68%.
 - **Evidence found:** Argus finds more of the gold evidence than hybrid on both sets (89% vs 87%, and 85% vs 80%), but it also reads more text. On the training split, with text length held equal, no graph ranking we tried beat hybrid by more than about 0.3 points.
 
@@ -28,9 +28,20 @@ Most NDAs are short and have few cross-references, so there is little for links 
 
 All metrics below are generated from `benchmark/results/cnli_*_summary.json` by `python -m benchmark.verify --sync-readme` (paired 10,000-resample bootstrap 95% confidence intervals and exact two-sided McNemar p-values). `graph_off` is `hybrid` by construction: it is Argus with the walk disabled.
 
-Primary 5-system evaluation (`dev50` stratified slice with the natural class mix: `24` `Entailment`, `22` `NotMentioned`, `4` `Contradiction`; model `openai/gpt-oss-120b`, `LLM_REASONING_EFFORT=low`, `top_k=2`, `alpha=0.5`, `hops=1`, `passages_per_hop=2`, `token_budget=4000`):
+Primary 5-system evaluation on the held-out `test50` slice (stratified from the official ContractNLI test split, run once under `benchmark/test_lock.json`; model `openai/gpt-oss-120b`, `LLM_REASONING_EFFORT=low`, `top_k=2`, `alpha=0.5`, `hops=1`, `passages_per_hop=2`, `token_budget=4000`):
 
 <!-- ARGUS_RESULTS_START -->
+| System | N | Accuracy | Macro-F1 | Evid. Recall | Tokens | Cost/Q ($) | Ours vs Base (95% CI) | McNemar p |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: |
+| `vector` | 50 | 58.00% | 0.5233 | 0.6445 | 333.5 | $0.000093 | +18.00 pp [+6.00, +32.00] | 0.0225 |
+| `hybrid` | 50 | 76.00% | 0.7395 | 0.7975 | 355.8 | $0.000097 | +0.00 pp [-8.00, +8.00] | 1.0000 |
+| `graph_off` | 50 | 76.00% | 0.7395 | 0.7975 | 355.8 | $0.000097 | +0.00 pp [-8.00, +8.00] | 1.0000 |
+| `same_budget` | 50 | 76.00% | 0.7395 | 0.8354 | 627.8 | $0.000124 | +0.00 pp [-10.00, +10.00] | 1.0000 |
+| `ours` | 50 | 76.00% | 0.7685 | 0.8502 | 529.0 | $0.000117 | baseline target | - |
+<!-- ARGUS_RESULTS_END -->
+
+Development `dev50` slice, same settings (used for tuning, so it is not the headline; `python -m benchmark.verify --split dev50 --readme ""` checks it):
+
 | System | N | Accuracy | Macro-F1 | Evid. Recall | Tokens | Cost/Q ($) | Ours vs Base (95% CI) | McNemar p |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: |
 | `vector` | 50 | 68.00% | 0.5967 | 0.6943 | 351.0 | $0.000097 | +20.00 pp [+8.00, +32.00] | 0.0063 |
@@ -38,7 +49,6 @@ Primary 5-system evaluation (`dev50` stratified slice with the natural class mix
 | `graph_off` | 50 | 86.00% | 0.7775 | 0.8683 | 376.9 | $0.000099 | +2.00 pp [+0.00, +6.00] | 1.0000 |
 | `same_budget` | 50 | 86.00% | 0.7762 | 0.9528 | 682.3 | $0.000132 | +2.00 pp [-6.00, +10.00] | 1.0000 |
 | `ours` | 50 | 88.00% | 0.7924 | 0.8932 | 597.6 | $0.000124 | baseline target | - |
-<!-- ARGUS_RESULTS_END -->
 
 See [benchmark/README.md](benchmark/README.md) for reproduction from a fresh clone (`$0` cache replay or `LIVE=1`), and [benchmark/PREREGISTRATION.md](benchmark/PREREGISTRATION.md) for the pre-registered rules and Hour-12 amendment.
 
